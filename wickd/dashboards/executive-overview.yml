@@ -1,9 +1,7 @@
 version: 1
 title: Executive Overview
 period:
-  current:
-    start: '2026-10-01'
-    end: '2026-10-31'
+  current: last_12_months
   compare: previous_period
 grain: auto
 canvas_width: 1100
@@ -42,6 +40,13 @@ widgets:
   - discounts
   - units_sold
   - revenue
+- id: text
+  type: text
+  title: The Title
+  width: 100.0
+  height: 164
+  options:
+    body: "## Section\n\n* here's a bullet\n  * sub bullet\n\n[google](www.google.com)\n\n"
 - id: bounce_rate
   type: bar
   width: 43.34
@@ -60,6 +65,15 @@ widgets:
   - web_revenue
   options:
     dimension: order__subcategory
+- id: timeseries
+  type: timeseries
+  width: 100.0
+  height: 300
+  metrics:
+  - orders
+  options:
+    split_by: customer__loyalty_tier
+    top_n: 10
 - id: table
   type: table
   width: 100.0
@@ -95,3 +109,4 @@ widgets:
   - revenue_per_buyer
   options:
     dimension: customer__loyalty_tier
+exposure: executive_overview

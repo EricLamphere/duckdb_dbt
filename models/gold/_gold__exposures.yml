@@ -71,3 +71,28 @@ exposures:
     owner:
       name: Data Platform Team
       email: data-platform@company.com
+
+  - name: executive_overview
+    type: dashboard
+    description: "Executive Overview"
+    owner:
+      name: "Eric Lamphere"
+    depends_on:
+      - metric('avg_discount')
+      - metric('gross_revenue')
+      - metric('gross_margin')
+      - metric('orders_count')
+      - metric('customer_lifetime_revenue')
+      - metric('conversion_rate')
+      - metric('discounts')
+      - metric('units_sold')
+      - metric('revenue')
+      - metric('bounce_rate')
+      - metric('web_revenue')
+      - metric('orders')
+      - metric('sessions')
+      - metric('conversions')
+      - metric('buyers')
+      - metric('revenue_per_buyer')
+    meta:
+      wickd_dashboard: "wickd/dashboards/executive-overview.yml"

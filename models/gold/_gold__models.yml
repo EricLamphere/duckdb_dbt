@@ -36,6 +36,8 @@ models:
           values:
           - test
           - fail
+        config:
+          severity: warn
   - name: category
     description: Product category.
     data_type: varchar

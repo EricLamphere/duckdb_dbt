@@ -285,3 +285,83 @@ models:
         data_type: boolean
         data_tests:
           - not_null
+
+semantic_models:
+  - name: stg_customers
+    description: A semantic model for analyzing customer demographics, loyalty tiers, and signup distribution.
+    model: ref('stg_customers')
+    defaults:
+      agg_time_dimension: customers_signup_date
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: customers_signup_date
+        type: time
+        expr: signup_date
+        type_params:
+          time_granularity: day
+    measures:
+      - name: loyalty_tier_distribution
+        description: Number of customers per loyalty tier.
+        agg: count_distinct
+        expr: customer_id
+      - name: country_distribution
+        description: Number of customers per country.
+        agg: count_distinct
+        expr: customer_id
+      - name: signup_date_distribution
+        description: Number of customers per signup date.
+        agg: count_distinct
+        expr: customer_id
+      - name: first_name_distribution
+        description: Number of customers per first name.
+        agg: count_distinct
+        expr: customer_id
+      - name: last_name_distribution
+        description: Number of customers per last name.
+        agg: count_distinct
+        expr: customer_id
+      - name: email_distribution
+        description: Number of customers per email address.
+        agg: count_distinct
+        expr: customer_id
+
+metrics:
+  - name: loyalty_tier_distribution
+    label: Loyalty Tier Distribution
+    description: The count of customers grouped by their loyalty tier.
+    type: simple
+    type_params:
+      measure: loyalty_tier_distribution
+  - name: country_distribution
+    label: Country Distribution
+    description: The count of customers grouped by their country of residence.
+    type: simple
+    type_params:
+      measure: country_distribution
+  - name: signup_date_distribution
+    label: Signup Date Distribution
+    description: The count of customers grouped by their signup date.
+    type: simple
+    type_params:
+      measure: signup_date_distribution
+  - name: first_name_distribution
+    label: First Name Distribution
+    description: The count of customers grouped by their first name.
+    type: simple
+    type_params:
+      measure: first_name_distribution
+  - name: last_name_distribution
+    label: Last Name Distribution
+    description: The count of customers grouped by their last name.
+    type: simple
+    type_params:
+      measure: last_name_distribution
+  - name: email_distribution
+    label: Email Distribution
+    description: The count of customers grouped by their email address.
+    type: simple
+    type_params:
+      measure: email_distribution
